@@ -1,0 +1,291 @@
+{
+  "version": 1,
+  "author": "Okosszoba",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht",
+      "top": -60,
+      "left": -170,
+      "attrs": {
+        "temperature": "20",
+        "humidity": "48"
+      }
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -85,
+      "left": 210,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "buzz",
+      "top": 100,
+      "left": 515,
+      "attrs": {
+        "volume": "0.2"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led0",
+      "top": 110,
+      "left": 215,
+      "attrs": {
+        "color": "yellow",
+        "label": "Lámpa"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r0",
+      "top": 195,
+      "left": 195,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "b0",
+      "top": 120,
+      "left": -175,
+      "attrs": {
+        "color": "yellow",
+        "label": "Lámpa",
+        "key": "L"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": 110,
+      "left": 311,
+      "attrs": {
+        "color": "green",
+        "label": "Fűtés"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 195,
+      "left": 291,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "b1",
+      "top": 208,
+      "left": -175,
+      "attrs": {
+        "color": "blue",
+        "label": "Cél −",
+        "key": "1"
+      }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": 110,
+      "left": 407,
+      "attrs": {
+        "color": "red",
+        "label": "Riasztás"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r2",
+      "top": 195,
+      "left": 387,
+      "attrs": {
+        "value": "330"
+      }
+    },
+    {
+      "type": "wokwi-pushbutton",
+      "id": "b2",
+      "top": 296,
+      "left": -175,
+      "attrs": {
+        "color": "green",
+        "label": "Cél +",
+        "key": "2"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "dht:VCC",
+      "esp:3V3",
+      "red",
+      []
+    ],
+    [
+      "dht:SDA",
+      "esp:15",
+      "green",
+      []
+    ],
+    [
+      "dht:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "esp:21",
+      "blue",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "esp:22",
+      "purple",
+      []
+    ],
+    [
+      "buzz:1",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "buzz:2",
+      "esp:18",
+      "orange",
+      []
+    ],
+    [
+      "led0:A",
+      "r0:2",
+      "green",
+      []
+    ],
+    [
+      "r0:1",
+      "esp:25",
+      "green",
+      []
+    ],
+    [
+      "led0:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "b0:1.r",
+      "esp:32",
+      "blue",
+      []
+    ],
+    [
+      "b0:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "led1:A",
+      "r1:2",
+      "green",
+      []
+    ],
+    [
+      "r1:1",
+      "esp:26",
+      "green",
+      []
+    ],
+    [
+      "led1:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "b1:1.r",
+      "esp:33",
+      "blue",
+      []
+    ],
+    [
+      "b1:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "led2:A",
+      "r2:2",
+      "green",
+      []
+    ],
+    [
+      "r2:1",
+      "esp:27",
+      "green",
+      []
+    ],
+    [
+      "led2:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "b2:1.r",
+      "esp:23",
+      "blue",
+      []
+    ],
+    [
+      "b2:2.r",
+      "esp:GND.1",
+      "black",
+      []
+    ]
+  ],
+  "dependencies": {}
+}
